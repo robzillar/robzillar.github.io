@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paketverfolgung in Home Assistant: DHL per Push melden | Bitwerkstatt</title>
+<meta name="description" content="DHL-Pakete in Home Assistant verfolgen: Integration einrichten, Push-Nachricht bei Zustellung, kurze Absendernamen und Dashboard-Karte. Auftakt einer Reihe.">
+<link rel="canonical" href="https://robzillar.github.io/artikel/paketverfolgung-home-assistant-dhl.html">
+<meta property="og:title" content="Paketverfolgung in Home Assistant: DHL-Pakete per Push melden">
+<meta property="og:description" content="DHL-Pakete in Home Assistant verfolgen: Integration einrichten, Push-Nachricht bei Zustellung, kurze Absendernamen und Dashboard-Karte. Auftakt einer Reihe.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://robzillar.github.io/artikel/paketverfolgung-home-assistant-dhl.html">
+<meta property="og:site_name" content="Bitwerkstatt">
+<meta property="og:image" content="https://robzillar.github.io/bilder/paketverfolgung-home-assistant-dhl.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Paketverfolgung in Home Assistant: DHL-Pakete per Push melden",
+  "image": "https://robzillar.github.io/bilder/paketverfolgung-home-assistant-dhl.png",
+  "datePublished": "2026-12-01T21:26:33+01:00",
+  "dateModified": "2026-12-01T21:26:33+01:00",
+  "inLanguage": "de-DE",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://robzillar.github.io/artikel/paketverfolgung-home-assistant-dhl.html"},
+  "author": {"@type": "Person", "@id": "https://robzillar.github.io/ueber-mich.html#robert", "name": "Robert", "url": "https://robzillar.github.io/ueber-mich.html"},
+  "publisher": {"@type": "Organization", "name": "Bitwerkstatt", "url": "https://robzillar.github.io/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://robzillar.github.io/"},
+    {"@type": "ListItem", "position": 2, "name": "Paketverfolgung mit DHL", "item": "https://robzillar.github.io/artikel/paketverfolgung-home-assistant-dhl.html"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="inner">
+  <a class="logo" href="/">Bit<span>werkstatt</span></a>
+  <nav><a href="/">Artikel</a><a href="/ueber-mich.html">Über mich</a></nav>
+</div></header>
+
+<main>
+<article>
+  <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/">Startseite</a> › Paketverfolgung mit DHL</nav>
+  <h1>Paketverfolgung in Home Assistant: DHL-Pakete per Push melden</h1>
+  <div class="meta">Veröffentlicht am <time datetime="2026-12-01T21:26:33+01:00">1. Dezember 2026</time> · Lesezeit ca. 9 Minuten</div>
+  <figure class="titelbild"><img src="/bilder/paketverfolgung-home-assistant-dhl.png" width="1200" height="675" alt="Titelbild: Paketverfolgung in Home Assistant, DHL per Push melden" fetchpriority="high"></figure>
+
+  <p class="lead">Drei Paketdienste, drei Apps, dazu Mails mit „Ihr Paket kommt heute“ – und trotzdem verpasst man den Zusteller. Mit Home Assistant landet alles an einer Stelle: eine Push-Nachricht, wenn das Paket in Zustellung ist, und eine Karte im Dashboard, die nur erscheint, wenn wirklich etwas unterwegs ist.</p>
+
+  <div class="hinweis"><strong>Auftakt einer Reihe:</strong> Hier geht es zuerst um <strong>DHL</strong>. Weitere Paketdienste wie <strong>Hermes</strong> und <strong>Amazon</strong> sowie ein zweites Konto für eine weitere Person im Haushalt ergänze ich später in diesem Artikel als datierte Updates (siehe <a href="#updates">Updates und wie es weitergeht</a>). Es lohnt sich also, wiederzukommen.</div>
+
+  <h2>Warum Pakete in Home Assistant verfolgen?</h2>
+  <ul>
+    <li><strong>Eine Benachrichtigung statt vieler:</strong> App-Mitteilungen und Mails der Paketdienste lassen sich später abschalten, wenn Home Assistant zuverlässig alles meldet.</li>
+    <li><strong>Automationen möglich:</strong> Das Licht im Flur blinkt, die Haustür-Kamera wird scharf geschaltet, oder auf dem Wandpanel steht „Paket kommt heute“.</li>
+    <li><strong>Alles im Dashboard:</strong> Mit einem Tipp landest du direkt in der Sendungsverfolgung des Paketdienstes.</li>
+  </ul>
+
+  <h2>Welche Möglichkeiten gibt es?</h2>
+  <p>Für Home Assistant existieren mehrere Wege. Ich habe mich für die Parcel-Integrationen aus HACS entschieden, weil sie ohne Umwege über einen Drittanbieter arbeiten.</p>
+  <table>
+    <tr><th>Lösung</th><th>So kommen die Pakete rein</th><th>Mein Eindruck</th></tr>
+    <tr><td><a href="https://github.com/ha-parcel-integrations/ha-dhl" rel="noopener">Parcel-Integrationen</a> (HACS) mit <a href="https://github.com/ha-parcel-integrations/ha-parcel-aggregator" rel="noopener">Parcel Aggregator</a></td><td>DHL-Konto, Sendungsnummern oder DHL-API-Key; ein Aggregator fasst mehrere Paketdienste zusammen</td><td>Nutze ich selbst</td></tr>
+    <tr><td><a href="https://www.home-assistant.io/integrations/seventeentrack" rel="noopener">17TRACK</a> (in Home Assistant eingebaut)</td><td>Konto bei 17track.net, Paketnummern dort eintragen</td><td>Nur recherchiert. Externer Dienst, das Passwort darf höchstens 16 Zeichen lang sein</td></tr>
+    <tr><td><a href="https://community.simon42.com/t/beta-paket-tracker-dhl-dpd-gls-hermes-ups-amazon-ebay-in-einer-karte-suche-tester/93418" rel="noopener">Paket Tracker</a> (Community-Beta)</td><td>Wertet Versand- und Zustellmails aus einem eigenen Paket-Postfach aus</td><td>Nur recherchiert. Interessant für Amazon und eBay</td></tr>
+  </table>
+
+  <h2>Was du brauchst</h2>
+  <ul>
+    <li><strong>HACS</strong> in deiner Home-Assistant-Installation</li>
+    <li>Ein <strong>DHL-Kundenkonto</strong> (Deutschland). Der Abruf funktioniert nur von einer Verbindung aus Deutschland; ein VPN-Ausgang oder Cloud-Hosting im Ausland klappt laut Doku nicht.</li>
+    <li>Die <strong>Home-Assistant-App</strong> auf dem Handy für die Push-Nachricht</li>
+  </ul>
+  <div class="hinweis"><strong>Stand:</strong> Dezember 2026, mit DHL-Integration 2.0.1 und Parcel Aggregator 3.1.0. Beide Projekte entwickeln sich schnell, schau bei Abweichungen in die jeweilige Doku.</div>
+
+  <h2>Schritt 1: DHL-Integration installieren</h2>
+  <p>Öffne HACS, suche nach <strong>DHL</strong>, lade die Integration herunter und starte Home Assistant neu.</p>
+
+  <h2>Schritt 2: DHL-Konto verbinden</h2>
+  <p>Gehe zu <em>Einstellungen → Geräte &amp; Dienste → Integration hinzufügen → DHL</em>. Zur Wahl stehen Konto, Sendungsnummern und API-Tracking. Ich nutze <strong>Konto</strong>, weil dann alle eingehenden Pakete automatisch erscheinen.</p>
+  <ol>
+    <li>Wähle <em>Deutschland</em>. Der Anmeldelink öffnet DHL in deinem Browser.</li>
+    <li>Melde dich dort mit deinem DHL-Konto an. Dein Passwort geht dabei nie durch Home Assistant.</li>
+    <li>Nach dem Login schlägt die Weiterleitung auf eine Adresse mit <code>dhllogin://</code> fehl. Das ist so gewollt. Diese Adresse brauchst du: Hole sie dir aus dem <strong>Netzwerk-Tab der Entwicklertools</strong> deines Browsers (F12) und füge sie im Formular ein. Öffne den Tab am besten schon vor dem Login, damit der Aufruf mitgeschnitten wird.</li>
+  </ol>
+  <div class="hinweis"><strong>Wichtig:</strong> Kopiere die <strong>vollständige</strong> Adresse. Eine abgeschnittene Adresse wird abgelehnt.</div>
+  <p>Danach legt die Integration ein Gerät mit Sensoren, einem Kalender und einem Aktualisieren-Button an.</p>
+
+  <h2>Schritt 3: Parcel Aggregator installieren</h2>
+  <p>Auch der Aggregator kommt aus HACS (Suche: <strong>Parcel Aggregator</strong>), danach wieder neu starten. Hinzufügen unter <em>Geräte &amp; Dienste</em>, Zugangsdaten braucht er keine. Er sammelt die Pakete aller installierten Paketdienste in einer Liste. Deshalb passt später dieselbe Automation auch für Hermes und Co.</p>
+
+  <h2>Welche Entitäten und Ereignisse entstehen?</h2>
+  <p>Der Aggregator liefert Sensoren wie <em>Eingehend</em>, <em>Abholbereit</em> und <em>Nächste Zustellung</em>. Die Pakete selbst stehen im Attribut <code>parcels</code> des Eingehend-Sensors. Wichtiger für Automationen sind die <strong>Ereignisse</strong>:</p>
+  <ul>
+    <li><code>parcel_aggregator_parcel_status_changed</code> bei jedem Statuswechsel, außer dem letzten Schritt zu „zugestellt“</li>
+    <li><code>parcel_aggregator_parcel_delivered</code>, wenn das Paket zugestellt ist</li>
+  </ul>
+  <p>Mögliche Status sind <code>registered</code>, <code>in_transit</code>, <code>out_for_delivery</code>, <code>at_pickup_point</code>, <code>delivered</code>, <code>returning</code>, <code>problem</code> und <code>unknown</code>. Der Originaltext des Paketdienstes steht zusätzlich in <code>raw_status</code>.</p>
+  <div class="hinweis"><strong>Hinweis:</strong> Die Entity-IDs hängen von der Sprache deiner Oberfläche ab. Bei deutscher Oberfläche heißt der Sensor bei mir <code>sensor.pakete_eingehend</code>, bei englischer eher <code>sensor.parcel_aggregator_incoming_parcels</code>. Prüfe die genauen Namen unter <em>Geräte &amp; Dienste → Parcel Aggregator</em>. Außerdem steckt die Sendungsnummer im Namen der Einzelpaket-Sensoren. Zeige sie nie in Screenshots.</div>
+
+  <h2>Die Push-Nachricht</h2>
+  <p>Die Automation reagiert auf die beiden Ereignisse und schickt nur bei Status, die dich wirklich interessieren: in Zustellung, abholbereit, zugestellt, Rücksendung und Problem. Ein Tipp auf die Nachricht öffnet die Sendungsverfolgung.</p>
+  <pre><code>alias: Pakete - Push-Benachrichtigungen
+triggers:
+  - trigger: event
+    event_type: parcel_aggregator_parcel_status_changed
+    id: status
+  - trigger: event
+    event_type: parcel_aggregator_parcel_delivered
+    id: zugestellt
+actions:
+  - variables:
+      p: "{{ trigger.event.data }}"
+      neu: "{{ 'delivered' if trigger.id == 'zugestellt' else p.get('new_status') }}"
+      name: "{{ p.get('sender') or p.get('carrier') or 'Paket' }}"
+      titel:
+        out_for_delivery: "🚚 Paket in Zustellung"
+        at_pickup_point: "📮 Paket abholbereit"
+        delivered: "✅ Paket zugestellt"
+        returning: "↩️ Paket geht zurück"
+        problem: "⚠️ Problem mit Paket"
+      text:
+        out_for_delivery: "kommt heute"
+        at_pickup_point: "liegt zur Abholung bereit"
+        delivered: "wurde zugestellt"
+        returning: "wird an den Absender zurückgeschickt"
+        problem: "hat ein Zustellproblem"
+  - condition: template
+    value_template: "{{ neu in text }}"
+  - action: notify.mobile_app_dein_handy
+    data:
+      title: "{{ titel[neu] }}"
+      message: "{{ name }} ({{ p.get('carrier') }}) {{ text[neu] }}."
+      data:
+        group: pakete
+        url: "{{ p.get('url') or 'https://www.dhl.de/de/privatkunden/dhl-sendungsverfolgung.html' }}"
+mode: queued</code></pre>
+  <p>Passe <code>notify.mobile_app_dein_handy</code> an dein Gerät an. Der Dienstname steht unter <em>Entwicklerwerkzeuge → Aktionen</em>, wenn du nach „notify.mobile_app“ suchst.</p>
+  <h3>Testen ohne echtes Paket</h3>
+  <p>Löse das Ereignis von Hand aus: <em>Entwicklerwerkzeuge → Ereignisse → Ereignis auslösen</em>.</p>
+  <pre><code>Ereignistyp:  parcel_aggregator_parcel_status_changed
+Ereignisdaten:
+  new_status: out_for_delivery
+  sender: Beispiel GmbH
+  carrier: DHL</code></pre>
+  <p>Kommt die Nachricht „Beispiel GmbH (DHL) kommt heute.“ auf dem Handy an, funktioniert die Kette. Sie ist die gekürzte Fassung meiner eigenen Automation.</p>
+
+  <h2>Kurze Absendernamen</h2>
+  <p>Paketdienste liefern Absender oft ungekürzt, etwa „H&amp;M Hennes &amp; Mauritz GBC AB“. In einer Push-Nachricht ist das unleserlich. Ich kürze die Namen mit einem kleinen Makro: Es schneidet Rechtsformen wie GmbH oder AB ab, entfernt doppelte Namen („Zalando Zalando“) und macht aus Marke plus ausgeschriebenem Namen nur die Marke („H&amp;M“).</p>
+  <p>Speichere es als Datei <code>absender.jinja</code> im Ordner <code>custom_templates</code> deiner Home-Assistant-Konfiguration und starte neu:</p>
+  <pre><code>{#- Kurzer Absendername fuer Pakete: schneidet Rechtsformen (GmbH, AB, SE ...) ab,
+    entfernt doppelt genannte Namen ("Zalando Zalando") und kuerzt Marke + ausgeschriebenen
+    Namen auf die Marke ("H&amp;M Hennes &amp; Mauritz GBC AB" -&gt; "H&amp;M").
+    Nutzung: {% from 'absender.jinja' import kurz %}{{ kurz(name) }} -#}
+{% macro kurz(name) -%}
+{%- set recht = ['gbc','ab','gmbh','mbh','ag','se','kg','kgaa','ohg','ug','co','cokg','ltd','limited','llc','inc','plc','sa','bv','nv','sarl','srl','spa','oy','as','ek','cie','sas','sl','und','&amp;','haftungsbeschränkt'] -%}
+{%- set ns = namespace(w=((name or '') | string | trim).split()) -%}
+{%- for _ in range(ns.w | count) -%}
+  {%- if ns.w | count &gt; 1 and (ns.w[-1] | lower | replace('.','') | replace(',','') | replace('(','') | replace(')','')) in recht -%}
+    {%- set ns.w = ns.w[:-1] -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set n = ns.w | count -%}
+{%- if n &gt; 1 and n % 2 == 0 and (ns.w[:n // 2] | join(' ') | lower) == (ns.w[n // 2:] | join(' ') | lower) -%}
+  {%- set ns.w = ns.w[:n // 2] -%}
+{%- endif -%}
+{%- set rest = ns.w[1:] | reject('in', ['&amp;','+','und','and']) | list -%}
+{%- if rest | count &gt; 1 -%}
+  {%- set ini = rest | map('first') | join('') | upper -%}
+  {%- set kopf = ns.w[0] | regex_replace('[^A-Za-z0-9]','') | upper -%}
+  {%- if kopf == ini -%}{%- set ns.w = [ns.w[0]] -%}{%- endif -%}
+{%- endif -%}
+{{- ns.w | join(' ') -}}
+{%- endmacro %}</code></pre>
+  <p>In der Automation ersetzt du dann die Zeile für <code>name</code>:</p>
+  <pre><code>name: "{% from 'absender.jinja' import kurz %}{{ kurz(p.get('sender')) | trim or p.get('carrier') or 'Paket' }}"</code></pre>
+  <p>Dasselbe Makro funktioniert auch in der Dashboard-Karte.</p>
+
+  <h2>Dashboard-Karte, die nur bei Paketen erscheint</h2>
+  <p>Eine Markdown-Karte zeigt jedes Paket mit Absender, Status und Link zur Sendungsverfolgung. Über <code>visibility</code> blendet Home Assistant sie komplett aus, solange nichts unterwegs ist. So bleibt das Dashboard aufgeräumt.</p>
+  <pre><code>type: markdown
+content: &gt;-
+  {%- set ps = state_attr('sensor.pakete_eingehend', 'parcels') or [] -%}
+  {%- set st = {'registered': 'Angekündigt', 'in_transit': 'Unterwegs', 'out_for_delivery': 'In Zustellung', 'at_pickup_point': 'Abholbereit', 'returning': 'Rücksendung', 'problem': 'Problem'} -%}
+  📦 **{{ ps | count }} {{ 'Paket' if ps | count == 1 else 'Pakete' }} unterwegs**
+  {% for p in ps %}
+  &lt;br&gt;[**{{ p.get('sender') or p.get('carrier') }}**]({{ p.get('url') or 'https://www.dhl.de/de/privatkunden/dhl-sendungsverfolgung.html' }}) · {{ st.get(p.get('status'), p.get('raw_status') or p.get('status')) }}
+  {%- endfor %}
+visibility:
+  - condition: numeric_state
+    entity: sensor.pakete_eingehend
+    above: 0</code></pre>
+  <p>Statt der Markdown-Karte gibt es zwei Community-Karten, <a href="https://github.com/jonisnet/hki-parcels-card" rel="noopener">hki-parcels-card</a> und <a href="https://github.com/klaptafel/ha-package-tracker-card" rel="noopener">ha-package-tracker-card</a>. Ich bleibe bei Markdown, weil ich so volle Kontrolle über Text und Links habe.</p>
+
+  <h2>Stolperfallen</h2>
+  <ul>
+    <li><strong>Login läuft aus:</strong> Die DHL-Sitzung hält etwa 30 Minuten und wird im Hintergrund erneuert. Gelegentlich lehnt DHL die Erneuerung ab, dann fordert Home Assistant eine neue Anmeldung an (Einstellungen → Reparaturen). Damit du das nicht erst merkst, wenn ein Paket fehlt, warnt dich diese zweite Automation:</li>
+  </ul>
+  <pre><code>alias: Pakete - Warnung bei hängendem DHL-Konto
+triggers:
+  - trigger: template
+    value_template: &gt;-
+      {% set d = as_datetime(states('sensor.dhl_mein_konto_letzte_erfolgreiche_aktualisierung'), none) %}
+      {{ d is not none and (now() - d).total_seconds() &gt; 43200 }}
+  - trigger: state
+    entity_id: sensor.dhl_mein_konto_letzte_erfolgreiche_aktualisierung
+    to: unavailable
+    for:
+      hours: 2
+actions:
+  - action: notify.mobile_app_dein_handy
+    data:
+      title: "⚠️ Paketverfolgung hängt"
+      message: "Das DHL-Konto liefert keine Daten mehr. Wahrscheinlich muss der Login erneuert werden (Einstellungen → Reparaturen)."</code></pre>
+  <p>Der Sensorname hängt vom Namen deines DHL-Kontos ab, passe ihn an.</p>
+  <ul>
+    <li><strong>Erst parallel laufen lassen:</strong> Schalte die DHL-App-Mitteilungen und die Mails erst ab, wenn Home Assistant einige Lieferungen zuverlässig gemeldet hat.</li>
+  </ul>
+
+  <h2>Fazit</h2>
+  <p>Mit zwei Integrationen aus HACS, einer Automation und einer Karte hast du alle Pakete im Blick, ohne eine App zu öffnen. Der Aufwand liegt bei einer halben Stunde, der Rest läuft von allein.</p>
+
+  <h2 id="updates">Updates und wie es weitergeht</h2>
+  <p>Dieser Artikel wächst mit. Jede Ergänzung bekommt hier ein Datum mit Uhrzeit, und das Aktualisierungsdatum oben im Artikel ändert sich entsprechend. Noch keine Updates seit der Veröffentlichung am <time datetime="2026-12-01T21:26:33+01:00">1. Dezember 2026</time>.</p>
+  <p>Geplant sind:</p>
+  <ul>
+    <li><strong>Hermes:</strong> Paketdienst ergänzen, Automation bleibt dieselbe</li>
+    <li><strong>Amazon:</strong> Lieferungen mit Liefertag im Dashboard</li>
+    <li><strong>Zweites Konto:</strong> Pakete einer weiteren Person im Haushalt an deren Handy melden</li>
+    <li><strong>Weitere Paketdienste</strong> wie DPD, GLS und UPS, falls ich sie praktisch testen kann</li>
+  </ul>
+
+  <h2>Das könnte dich auch interessieren</h2>
+  <ul class="weiterlesen">
+    <li><a href="/artikel/waschmaschine-fertig-benachrichtigung-home-assistant.html">Waschmaschine fertig? Push-Nachricht mit Home Assistant und smarter Steckdose</a> – Mit einer Steckdose mit Strommessung erkennt Home Assistant zuverlässig, wann die Wäsche fertig ist.</li>
+    <li><a href="/artikel/fenster-offen-heizung-aus-home-assistant.html">Fenster offen, Heizung aus: Automation mit Fensterkontakt in Home Assistant</a> – Heizkosten sparen mit Tür-/Fensterkontakten – inklusive Wiederherstellung der vorherigen Einstellung.</li>
+    <li><a href="/artikel/zha-zu-zigbee2mqtt-umstieg.html">Von ZHA zu Zigbee2MQTT umsteigen: Schritt-für-Schritt-Anleitung</a> – Warum sich der Wechsel lohnt, was du vorher sichern solltest und wie die Geräte sauber umziehen.</li>
+  </ul>
+</article>
+</main>
+
+<footer><div class="inner">
+  <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+  <div>© 2026 Bitwerkstatt</div>
+</div></footer>
+</body>
+</html>
