@@ -9,6 +9,8 @@
 <meta property="og:title" content="Fenster offen, Heizung aus: Automation in Home Assistant">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://robzillar.github.io/artikel/fenster-offen-heizung-aus-home-assistant.html">
+<meta property="og:description" content="Heizung automatisch ausschalten, wenn das Fenster offen ist: Anleitung für Home Assistant mit Fensterkontakt, inklusive Wiederherstellung der vorherigen Einstellung.">
+<meta property="og:site_name" content="Bitwerkstatt">
 <meta property="og:image" content="https://robzillar.github.io/bilder/fenster-offen-heizung-aus-home-assistant.png">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
@@ -20,8 +22,19 @@
   "datePublished": "2026-11-24T17:00:00+01:00",
   "dateModified": "2026-11-24T17:00:00+01:00",
   "inLanguage": "de-DE",
-  "author": {"@type": "Person", "name": "Robert", "url": "https://robzillar.github.io/ueber-mich.html"},
-  "publisher": {"@type": "Organization", "name": "Bitwerkstatt"}
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://robzillar.github.io/artikel/fenster-offen-heizung-aus-home-assistant.html"},
+  "author": {"@type": "Person", "@id": "https://robzillar.github.io/ueber-mich.html#robert", "name": "Robert", "url": "https://robzillar.github.io/ueber-mich.html"},
+  "publisher": {"@type": "Organization", "name": "Bitwerkstatt", "url": "https://robzillar.github.io/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://robzillar.github.io/"},
+    {"@type": "ListItem", "position": 2, "name": "Fenster offen, Heizung aus", "item": "https://robzillar.github.io/artikel/fenster-offen-heizung-aus-home-assistant.html"}
+  ]
 }
 </script>
 </head>
@@ -33,8 +46,10 @@
 
 <main>
 <article>
+  <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/">Startseite</a> › Fenster offen, Heizung aus</nav>
   <h1>Fenster offen, Heizung aus: Automation mit Fensterkontakt in Home Assistant</h1>
-  <div class="meta">Veröffentlicht am 24. November 2026 · Lesezeit ca. 5 Minuten</div>
+  <div class="meta">Veröffentlicht am <time datetime="2026-11-24T17:00:00+01:00">24. November 2026</time> · Lesezeit ca. 5 Minuten</div>
+  <figure class="titelbild"><img src="/bilder/fenster-offen-heizung-aus-home-assistant.png" width="1200" height="675" alt="Titelbild: Fenster offen, Heizung aus – Automation in Home Assistant" fetchpriority="high"></figure>
 
   <p class="lead">Wer bei laufender Heizung lüftet, heizt buchstäblich zum Fenster hinaus. Mit einem Fensterkontakt schaltet Home Assistant das Thermostat automatisch ab – und stellt danach die vorherige Einstellung wieder her.</p>
 
@@ -43,7 +58,7 @@
 
   <h2>Was du brauchst</h2>
   <ul>
-    <li>Einen <strong>Tür-/Fensterkontakt</strong> (z. B. Zigbee), der in Home Assistant als <code>binary_sensor</code> erscheint</li>
+    <li>Einen <strong>Tür-/Fensterkontakt</strong> (z. B. <a href="/artikel/zha-zu-zigbee2mqtt-umstieg.html">Zigbee</a>), der in Home Assistant als <code>binary_sensor</code> erscheint</li>
     <li>Ein <strong>Thermostat</strong>, das in Home Assistant als <code>climate</code>-Entität eingebunden ist</li>
   </ul>
 
@@ -103,6 +118,13 @@ mode: queued</code></pre>
 
   <h2>Fazit</h2>
   <p>Mit einem Fensterkontakt für wenige Euro pro Fenster und einer Automation sparst du beim Lüften Heizenergie, ohne daran denken zu müssen.</p>
+
+  <h2>Das könnte dich auch interessieren</h2>
+  <ul class="weiterlesen">
+    <li><a href="/artikel/zha-zu-zigbee2mqtt-umstieg.html">Von ZHA zu Zigbee2MQTT umsteigen: Schritt-für-Schritt-Anleitung</a> – Warum sich der Wechsel lohnt, was du vorher sichern solltest und wie die Geräte sauber umziehen.</li>
+    <li><a href="/artikel/mmwave-vs-pir-bewegungsmelder.html">mmWave oder PIR? Präsenzmelder und Bewegungsmelder im Vergleich</a> – Welcher Sensortyp für welchen Raum passt – und warum das Licht im Büro nicht mehr ausgeht, während du still sitzt.</li>
+    <li><a href="/artikel/waschmaschine-fertig-benachrichtigung-home-assistant.html">Waschmaschine fertig? Push-Nachricht mit Home Assistant und smarter Steckdose</a> – Mit einer Steckdose mit Strommessung erkennt Home Assistant zuverlässig, wann die Wäsche fertig ist.</li>
+  </ul>
 </article>
 </main>
 

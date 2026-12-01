@@ -9,6 +9,8 @@
 <meta property="og:title" content="Von ZHA zu Zigbee2MQTT umsteigen – Anleitung">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://robzillar.github.io/artikel/zha-zu-zigbee2mqtt-umstieg.html">
+<meta property="og:description" content="Schritt-für-Schritt: So wechselst du in Home Assistant von ZHA zu Zigbee2MQTT – mit Backup, Mosquitto, Add-on-Konfiguration und dem Neu-Anlernen der Geräte.">
+<meta property="og:site_name" content="Bitwerkstatt">
 <meta property="og:image" content="https://robzillar.github.io/bilder/zha-zu-zigbee2mqtt-umstieg.png">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
@@ -20,8 +22,19 @@
   "datePublished": "2026-11-24T17:00:00+01:00",
   "dateModified": "2026-11-24T17:00:00+01:00",
   "inLanguage": "de-DE",
-  "author": {"@type": "Person", "name": "Robert", "url": "https://robzillar.github.io/ueber-mich.html"},
-  "publisher": {"@type": "Organization", "name": "Bitwerkstatt"}
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://robzillar.github.io/artikel/zha-zu-zigbee2mqtt-umstieg.html"},
+  "author": {"@type": "Person", "@id": "https://robzillar.github.io/ueber-mich.html#robert", "name": "Robert", "url": "https://robzillar.github.io/ueber-mich.html"},
+  "publisher": {"@type": "Organization", "name": "Bitwerkstatt", "url": "https://robzillar.github.io/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://robzillar.github.io/"},
+    {"@type": "ListItem", "position": 2, "name": "Von ZHA zu Zigbee2MQTT umsteigen", "item": "https://robzillar.github.io/artikel/zha-zu-zigbee2mqtt-umstieg.html"}
+  ]
 }
 </script>
 </head>
@@ -33,14 +46,16 @@
 
 <main>
 <article>
+  <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/">Startseite</a> › Von ZHA zu Zigbee2MQTT umsteigen</nav>
   <h1>Von ZHA zu Zigbee2MQTT umsteigen: Schritt-für-Schritt-Anleitung</h1>
-  <div class="meta">Veröffentlicht am 24. November 2026 · Lesezeit ca. 7 Minuten</div>
+  <div class="meta">Veröffentlicht am <time datetime="2026-11-24T17:00:00+01:00">24. November 2026</time> · Lesezeit ca. 7 Minuten</div>
+  <figure class="titelbild"><img src="/bilder/zha-zu-zigbee2mqtt-umstieg.png" width="1200" height="675" alt="Titelbild: Von ZHA zu Zigbee2MQTT umsteigen" fetchpriority="high"></figure>
 
   <p class="lead">ZHA ist der einfachste Einstieg in Zigbee mit Home Assistant. Wer aber viele Geräte unterschiedlicher Hersteller betreibt, stößt irgendwann an Grenzen. Zigbee2MQTT unterstützt deutlich mehr Geräte im Detail – so klappt der Umzug.</p>
 
   <h2>Warum überhaupt wechseln?</h2>
   <ul>
-    <li><strong>Größere Geräteunterstützung:</strong> Zigbee2MQTT pflegt eine sehr umfangreiche Geräteliste und bildet oft mehr Funktionen ab, etwa Einstellungen von Präsenzmeldern oder Tastenbelegungen von Fernbedienungen.</li>
+    <li><strong>Größere Geräteunterstützung:</strong> Zigbee2MQTT pflegt eine sehr umfangreiche Geräteliste und bildet oft mehr Funktionen ab, etwa Einstellungen von <a href="/artikel/mmwave-vs-pir-bewegungsmelder.html">Präsenzmeldern</a> oder Tastenbelegungen von Fernbedienungen.</li>
     <li><strong>Eigene Oberfläche:</strong> Im Z2M-Frontend siehst du Netzwerkkarte, Firmware-Updates (OTA) und Rohdaten jedes Geräts.</li>
     <li><strong>Unabhängigkeit:</strong> Über MQTT laufen die Daten über einen offenen Standard und lassen sich auch von anderen Systemen nutzen.</li>
   </ul>
@@ -86,6 +101,13 @@ homeassistant:
 
   <h2>Fazit</h2>
   <p>Der Umstieg kostet je nach Geräteanzahl einen Nachmittag. Danach hast du mehr Kontrolle, mehr Gerätefunktionen und eine übersichtliche Netzwerkkarte, mit der sich Funklöcher schnell finden lassen.</p>
+
+  <h2>Das könnte dich auch interessieren</h2>
+  <ul class="weiterlesen">
+    <li><a href="/artikel/waschmaschine-fertig-benachrichtigung-home-assistant.html">Waschmaschine fertig? Push-Nachricht mit Home Assistant und smarter Steckdose</a> – Mit einer Steckdose mit Strommessung erkennt Home Assistant zuverlässig, wann die Wäsche fertig ist.</li>
+    <li><a href="/artikel/fenster-offen-heizung-aus-home-assistant.html">Fenster offen, Heizung aus: Automation mit Fensterkontakt in Home Assistant</a> – Heizkosten sparen mit Tür-/Fensterkontakten – inklusive Wiederherstellung der vorherigen Einstellung.</li>
+    <li><a href="/artikel/mmwave-vs-pir-bewegungsmelder.html">mmWave oder PIR? Präsenzmelder und Bewegungsmelder im Vergleich</a> – Welcher Sensortyp für welchen Raum passt – und warum das Licht im Büro nicht mehr ausgeht, während du still sitzt.</li>
+  </ul>
 </article>
 </main>
 

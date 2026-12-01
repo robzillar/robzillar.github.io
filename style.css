@@ -96,3 +96,9 @@ th { background: var(--code); }
 footer { border-top: 1px solid var(--border); background: var(--card); }
 footer .inner { padding: 20px; color: var(--muted); font-size: 14px; }
 footer a { color: var(--muted); margin-right: 14px; }
+
+.breadcrumb { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+.breadcrumb a { color: var(--muted); margin-left: 0; }
+.titelbild { margin: 0 0 28px; }
+.titelbild img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); }
+.weiterlesen li { margin-bottom: 10px; }

@@ -4,9 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Über mich | Bitwerkstatt</title>
-<meta name="description" content="Wer hinter der Bitwerkstatt steckt: Smart-Home-Bastler aus dem Ruhrgebiet mit Home Assistant, Zigbee2MQTT und viel Spaß am Ausprobieren.">
+<meta name="description" content="Robert aus dem Ruhrgebiet: Home Assistant, Zigbee2MQTT, selbstgebaute Sensoren und 3D-Druck. Was bei mir zu Hause läuft und warum es die Bitwerkstatt gibt.">
 <link rel="canonical" href="https://robzillar.github.io/ueber-mich.html">
+<meta property="og:title" content="Über mich – Robert von der Bitwerkstatt">
+<meta property="og:description" content="Robert aus dem Ruhrgebiet: Home Assistant, Zigbee2MQTT, selbstgebaute Sensoren und 3D-Druck. Was bei mir zu Hause läuft und warum es die Bitwerkstatt gibt.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://robzillar.github.io/ueber-mich.html">
+<meta property="og:site_name" content="Bitwerkstatt">
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://robzillar.github.io/ueber-mich.html",
+  "inLanguage": "de-DE",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://robzillar.github.io/ueber-mich.html#robert",
+    "name": "Robert",
+    "url": "https://robzillar.github.io/ueber-mich.html",
+    "description": "Smart-Home-Bastler aus dem Ruhrgebiet und Autor der Bitwerkstatt.",
+    "knowsAbout": ["Home Assistant", "Zigbee2MQTT", "Smart Home", "ESPHome", "3D-Druck"],
+    "sameAs": ["https://www.tiktok.com/@bitwerkstatt"]
+  }
+}
+</script>
 </head>
 <body>
 <header class="site"><div class="inner">
@@ -16,8 +38,25 @@
 
 <main>
   <h1>Über mich</h1>
-  <p>Hi, ich bin Robert aus dem Ruhrgebiet. Bei mir zu Hause läuft fast alles über Home Assistant: Licht, Heizung, Sensoren, Benachrichtigungen und vieles mehr.</p>
-  <p>Hier schreibe ich auf, was ich dabei ausprobiere – was funktioniert, was nicht, und wie du es nachbauen kannst. Neben Smart Home geht es gelegentlich auch um 3D-Druck, Netzwerk und Self-Hosting.</p>
+  <p class="lead">Hi, ich bin Robert aus dem Ruhrgebiet. Die Bitwerkstatt ist mein Platz für alles, was ich zu Hause baue, umbaue und manchmal auch wieder einreiße.</p>
+
+  <h2>Was bei mir zu Hause läuft</h2>
+  <p>Fast alles im Haus hängt an <strong>Home Assistant</strong>, der auf einem kleinen Mini-PC läuft. Ein Auszug:</p>
+  <ul>
+    <li><strong>Zigbee:</strong> Lampen, Taster, Steckdosen und Sensoren laufen über Zigbee2MQTT. Dafür bin ich <a href="/artikel/zha-zu-zigbee2mqtt-umstieg.html">von ZHA umgestiegen</a> – mit allen Stolpersteinen, die dazugehören.</li>
+    <li><strong>Heizung:</strong> Smarte Thermostate in den Räumen, dazu Fensterkontakte, damit beim Lüften <a href="/artikel/fenster-offen-heizung-aus-home-assistant.html">die Heizung ausgeht</a>.</li>
+    <li><strong>Präsenz:</strong> Ein Aqara-Präsenzmelder und selbstgebaute ESP32-Sensoren mit mmWave und PIR sorgen dafür, dass das Licht <a href="/artikel/mmwave-vs-pir-bewegungsmelder.html">nicht ausgeht, während ich still am Schreibtisch sitze</a>.</li>
+    <li><strong>Alltag:</strong> Push-Nachrichten, wenn <a href="/artikel/waschmaschine-fertig-benachrichtigung-home-assistant.html">die Waschmaschine fertig ist</a>, wenn ein Paket unterwegs ist oder die Mülltonne rausmuss.</li>
+    <li><strong>Netzwerk und Self-Hosting:</strong> Eine Synology-NAS für Fotos und Medien, ein DNS-Werbeblocker im Heimnetz und einiges, womit ich gern herumprobiere.</li>
+    <li><strong>3D-Druck:</strong> Gehäuse, Halterungen und Zubehör für meine Smart-Home-Projekte drucke ich mit einem Bambu-Lab-Drucker selbst.</li>
+  </ul>
+
+  <h2>Warum es diese Seite gibt</h2>
+  <p>Viele Anleitungen zu Home Assistant funktionieren nur im Idealfall: Auf dem Papier passt alles, im eigenen Zuhause fehlt dann ein Detail. Hier schreibe ich auf, was bei mir tatsächlich geklappt hat, wo ich hängen geblieben bin und wie du es nachbauen kannst – mit echten Konfigurationen statt Theorie.</p>
+  <p>Neben Smart Home geht es gelegentlich auch um 3D-Druck, Netzwerk und Self-Hosting.</p>
+
+  <h2>Die Bitwerkstatt auf TikTok</h2>
+  <p>Kurze Einblicke und Tipps zu Smart Home und Home Assistant gibt es auch als Video: <a href="https://www.tiktok.com/@bitwerkstatt" rel="me noopener">@bitwerkstatt auf TikTok</a>.</p>
 </main>
 
 <footer><div class="inner">
